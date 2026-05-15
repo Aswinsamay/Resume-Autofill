@@ -1,0 +1,41 @@
+# ── Secrets ────────────────────────────────────────────────────────────────
+# Never commit real credentials. Only the *.example variants should be tracked.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ── Virtual environments ───────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Editor / IDE / OS ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Streamlit / cache / logs ───────────────────────────────────────────────
+.streamlit/cache/
+.streamlit/logs/
+*.log
+
+# ── Test / coverage / build artefacts ──────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+build/
+dist/
+*.egg-info/

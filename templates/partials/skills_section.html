@@ -1,0 +1,31 @@
+<section class="card" id="skills-section">
+  <div class="card-header">
+    <div>
+      <h3>Skills</h3>
+      {% with caption = state.section_caption(["field_skills_text"]) %}
+        {% include "partials/ai_caption.html" %}
+      {% endwith %}
+    </div>
+    {% if state.skills_text %}
+      <div class="card-actions">
+        <button type="button"
+                class="link"
+                hx-post="/api/field/clear?field=skills_text"
+                hx-target="#skills-section"
+                hx-swap="outerHTML"
+                hx-include="#profile-form">
+          Clear
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="field-row">
+    <label for="field-skills_text" class="faint">
+      Comma-separated &mdash; e.g. <em>Python, SQL, AWS, Communication</em>
+    </label>
+    <textarea id="field-skills_text"
+              name="skills_text"
+              rows="3">{{ state.skills_text }}</textarea>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+{# Renders the small "✨ Auto-filled by AI..." caption below a section title.
+   Caller passes `caption` = state.section_caption([...]) or None. #}
+{% if caption %}
+  <p class="ai-caption">
+    ✨ Auto-filled by AI
+    {% if caption.worst == "high" %}
+      &mdash; <span class="conf-high">✅ high confidence</span>.
+    {% elif caption.worst == "medium" %}
+      &mdash; <span class="conf-medium">⚠️ medium confidence</span>.
+    {% elif caption.worst == "low" %}
+      &mdash; <span class="conf-low">❗ low confidence</span>.
+    {% endif %}
+    Please review.
+  </p>
+{% endif %}

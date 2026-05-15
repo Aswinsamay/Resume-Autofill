@@ -1,0 +1,42 @@
+<section class="card" id="experience-section">
+  <div class="card-header">
+    <div>
+      <h3>Experience</h3>
+      {% with caption = state.section_caption(["field_experience_ids"]) %}
+        {% include "partials/ai_caption.html" %}
+      {% endwith %}
+    </div>
+    <div class="card-actions">
+      <button type="button"
+              class="secondary small"
+              hx-post="/api/experience/add"
+              hx-target="#experience-list"
+              hx-swap="beforeend"
+              hx-include="#profile-form">
+        ＋ Add
+      </button>
+      {% if state.experience %}
+        <button type="button"
+                class="link small"
+                hx-post="/api/experience/clear-all"
+                hx-target="#experience-section"
+                hx-swap="outerHTML"
+                hx-include="#profile-form"
+                hx-confirm="Clear all experience entries?">
+          Clear all
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="experience-list">
+    {% for entry in state.experience %}
+      {% set index = loop.index %}
+      {% include "partials/experience_entry.html" %}
+    {% endfor %}
+  </div>
+
+  {% if not state.experience %}
+    <p class="empty">No experience entries yet. Click <strong>＋ Add</strong> to add one.</p>
+  {% endif %}
+</section>

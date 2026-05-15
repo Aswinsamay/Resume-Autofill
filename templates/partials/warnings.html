@@ -1,0 +1,27 @@
+{% if upload_error %}
+  <div class="error">
+    <strong>⚠️ Upload error:</strong>
+    {{ upload_error }}
+  </div>
+{% endif %}
+
+{% if state.classification and not state.classification.is_resume %}
+  <div class="warning">
+    <strong>📄 This may not be a resume.</strong>
+    The AI classified the uploaded document as
+    <em>not a resume</em> ({{ state.classification.confidence }} confidence).
+    {% if state.classification.reason %}
+      <br /><span class="muted">Reason: {{ state.classification.reason }}</span>
+    {% endif %}
+    <br />Any auto-filled values may be off — please review carefully.
+  </div>
+{% endif %}
+
+{% if state.injection_flags %}
+  <div class="warning">
+    <strong>🛡️ Suspicious instructions detected.</strong>
+    The uploaded document contained text that looks like prompt injection
+    ({{ state.injection_flags|join(", ") }}). The content was forwarded to the
+    AI as plain data, but please review the auto-filled fields carefully.
+  </div>
+{% endif %}

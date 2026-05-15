@@ -1,0 +1,28 @@
+{# Renders a single scalar field row (label + clear button + input/textarea).
+   Used both inside personal_section.html on first render AND as the response
+   to /api/field/clear so HTMX can swap the row in place. #}
+<div class="field-row" id="field-{{ field_key }}-row">
+  <div class="field-header">
+    <label for="field-{{ field_key }}">{{ label }}</label>
+    {% if state[field_key] %}
+      <button type="button"
+              class="link"
+              hx-post="/api/field/clear?field={{ field_key }}"
+              hx-target="#field-{{ field_key }}-row"
+              hx-swap="outerHTML"
+              hx-include="#profile-form">
+        Clear
+      </button>
+    {% endif %}
+  </div>
+  {% if widget == "area" %}
+    <textarea id="field-{{ field_key }}"
+              name="{{ field_key }}"
+              rows="4">{{ state[field_key] }}</textarea>
+  {% else %}
+    <input id="field-{{ field_key }}"
+           name="{{ field_key }}"
+           type="text"
+           value="{{ state[field_key] }}" />
+  {% endif %}
+</div>

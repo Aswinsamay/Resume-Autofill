@@ -1,0 +1,50 @@
+{% extends layout|default("base.html") %}
+
+{% block content %}
+<header>
+  <h1>Planorama</h1>
+  <p class="subtitle">Resume Upload &amp; AI Profile Pre-fill Demo</p>
+</header>
+
+<hr />
+
+{% include "partials/upload_panel.html" %}
+
+{% include "partials/warnings.html" %}
+
+<hr />
+
+<form id="profile-form" autocomplete="off" onsubmit="return false;">
+  <h2>📝 Your Profile</h2>
+  <p class="caption">
+    Edit any field manually, or upload a resume above to pre-fill.
+    AI-suggested sections are flagged below their headers.
+  </p>
+
+  {% include "partials/personal_section.html" %}
+  {% include "partials/skills_section.html" %}
+  {% include "partials/experience_section.html" %}
+  {% include "partials/education_section.html" %}
+
+  <hr />
+
+  <div class="action-row">
+    <button type="button"
+            class="primary"
+            hx-post="/api/confirm"
+            hx-include="#profile-form"
+            hx-target="#main"
+            hx-swap="innerHTML">
+      💾 Confirm Profile
+    </button>
+    <button type="button"
+            class="secondary"
+            hx-post="/api/start-over"
+            hx-target="#main"
+            hx-swap="innerHTML"
+            hx-confirm="Discard everything and start over?">
+      ↩️ Start Over
+    </button>
+  </div>
+</form>
+{% endblock %}

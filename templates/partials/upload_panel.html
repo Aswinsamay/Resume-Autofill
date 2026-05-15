@@ -1,0 +1,28 @@
+<section class="upload-panel">
+  <h3>✨ Optional: Auto-fill from a resume</h3>
+  <p class="caption">
+    Drop a resume here to pre-populate the form below. Supported:
+    <code>PDF</code> <code>DOCX</code> <code>TXT</code> <code>MD</code>
+    <code>RTF</code> <code>HTML</code> &mdash; max 5 MB.
+  </p>
+
+  <form id="upload-form" enctype="multipart/form-data">
+    <div class="upload-row">
+      <input type="file"
+             name="file"
+             accept=".pdf,.docx,.txt,.md,.markdown,.rtf,.html,.htm"
+             required />
+      <button type="button"
+              class="primary"
+              hx-post="/api/upload"
+              hx-encoding="multipart/form-data"
+              hx-include="#profile-form, #upload-form"
+              hx-target="#main"
+              hx-swap="innerHTML"
+              hx-indicator="#upload-spinner">
+        🚀 Auto-fill
+      </button>
+      <span id="upload-spinner" class="htmx-indicator">⏳ Reading &amp; extracting…</span>
+    </div>
+  </form>
+</section>

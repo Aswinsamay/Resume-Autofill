@@ -1,0 +1,56 @@
+<details class="entry" id="edu-entry-{{ entry.id }}" open>
+  <summary>
+    Education #{{ index|default(loop.index if loop is defined else "") }}
+    {% if entry.degree or entry.institution %}
+      &mdash; <span class="muted">{{ entry.degree }}{% if entry.degree and entry.institution %} @ {% endif %}{{ entry.institution }}</span>
+    {% endif %}
+  </summary>
+
+  <div class="entry-body">
+    <div class="row">
+      <div class="field-row compact">
+        <label for="edu_{{ entry.id }}_institution">Institution</label>
+        <input id="edu_{{ entry.id }}_institution"
+               name="edu_{{ entry.id }}_institution"
+               type="text"
+               value="{{ entry.institution }}" />
+      </div>
+      <div class="field-row compact">
+        <label for="edu_{{ entry.id }}_degree">Degree</label>
+        <input id="edu_{{ entry.id }}_degree"
+               name="edu_{{ entry.id }}_degree"
+               type="text"
+               value="{{ entry.degree }}" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field-row compact">
+        <label for="edu_{{ entry.id }}_field">Field of Study</label>
+        <input id="edu_{{ entry.id }}_field"
+               name="edu_{{ entry.id }}_field"
+               type="text"
+               value="{{ entry.field }}" />
+      </div>
+      <div class="field-row compact">
+        <label for="edu_{{ entry.id }}_graduation_year">Graduation Year</label>
+        <input id="edu_{{ entry.id }}_graduation_year"
+               name="edu_{{ entry.id }}_graduation_year"
+               type="text"
+               placeholder="YYYY"
+               value="{{ entry.graduation_year }}" />
+      </div>
+    </div>
+
+    <div class="entry-footer">
+      <button type="button"
+              class="link small"
+              hx-delete="/api/education/{{ entry.id }}"
+              hx-target="#edu-entry-{{ entry.id }}"
+              hx-swap="delete"
+              hx-include="#profile-form">
+        🗑 Remove
+      </button>
+    </div>
+  </div>
+</details>

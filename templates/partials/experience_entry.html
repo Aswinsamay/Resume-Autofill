@@ -1,0 +1,64 @@
+<details class="entry" id="exp-entry-{{ entry.id }}" open>
+  <summary>
+    Experience #{{ index|default(loop.index if loop is defined else "") }}
+    {% if entry.title or entry.company %}
+      &mdash; <span class="muted">{{ entry.title }}{% if entry.title and entry.company %} @ {% endif %}{{ entry.company }}</span>
+    {% endif %}
+  </summary>
+
+  <div class="entry-body">
+    <div class="row">
+      <div class="field-row compact">
+        <label for="exp_{{ entry.id }}_company">Company</label>
+        <input id="exp_{{ entry.id }}_company"
+               name="exp_{{ entry.id }}_company"
+               type="text"
+               value="{{ entry.company }}" />
+      </div>
+      <div class="field-row compact">
+        <label for="exp_{{ entry.id }}_title">Job Title</label>
+        <input id="exp_{{ entry.id }}_title"
+               name="exp_{{ entry.id }}_title"
+               type="text"
+               value="{{ entry.title }}" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field-row compact">
+        <label for="exp_{{ entry.id }}_start_date">Start Date</label>
+        <input id="exp_{{ entry.id }}_start_date"
+               name="exp_{{ entry.id }}_start_date"
+               type="text"
+               placeholder="MM/YYYY"
+               value="{{ entry.start_date }}" />
+      </div>
+      <div class="field-row compact">
+        <label for="exp_{{ entry.id }}_end_date">End Date</label>
+        <input id="exp_{{ entry.id }}_end_date"
+               name="exp_{{ entry.id }}_end_date"
+               type="text"
+               placeholder="MM/YYYY or Present"
+               value="{{ entry.end_date }}" />
+      </div>
+    </div>
+
+    <div class="field-row compact">
+      <label for="exp_{{ entry.id }}_description">Description</label>
+      <textarea id="exp_{{ entry.id }}_description"
+                name="exp_{{ entry.id }}_description"
+                rows="3">{{ entry.description }}</textarea>
+    </div>
+
+    <div class="entry-footer">
+      <button type="button"
+              class="link small"
+              hx-delete="/api/experience/{{ entry.id }}"
+              hx-target="#exp-entry-{{ entry.id }}"
+              hx-swap="delete"
+              hx-include="#profile-form">
+        🗑 Remove
+      </button>
+    </div>
+  </div>
+</details>

@@ -1,0 +1,119 @@
+{% extends layout|default("base.html") %}
+
+{% block content %}
+<header>
+  <h1>✅ Profile Confirmed</h1>
+  <p class="subtitle">Here's what would be saved to the candidate record.</p>
+</header>
+
+<hr />
+
+{% set has_personal = state.full_name or state.email or state.phone or state.location or state.current_title or state.summary %}
+
+{% if has_personal %}
+  <section class="card">
+    <h3>Personal Information</h3>
+    {% if state.full_name %}
+      <div class="summary-block"><h4>Full Name</h4><p>{{ state.full_name }}</p></div>
+    {% endif %}
+    {% if state.email %}
+      <div class="summary-block"><h4>Email</h4><p>{{ state.email }}</p></div>
+    {% endif %}
+    {% if state.phone %}
+      <div class="summary-block"><h4>Phone</h4><p>{{ state.phone }}</p></div>
+    {% endif %}
+    {% if state.location %}
+      <div class="summary-block"><h4>Location</h4><p>{{ state.location }}</p></div>
+    {% endif %}
+    {% if state.current_title %}
+      <div class="summary-block"><h4>Current Title</h4><p>{{ state.current_title }}</p></div>
+    {% endif %}
+    {% if state.summary %}
+      <div class="summary-block"><h4>Professional Summary</h4><p>{{ state.summary }}</p></div>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% if skills_list %}
+  <section class="card">
+    <h3>Skills</h3>
+    <p>{{ skills_list|join(", ") }}</p>
+  </section>
+{% endif %}
+
+{% set non_empty_experience = [] %}
+{% for e in state.experience %}
+  {% if not e.is_empty() %}
+    {% set _ = non_empty_experience.append(e) %}
+  {% endif %}
+{% endfor %}
+{% if non_empty_experience %}
+  <section class="card">
+    <h3>Experience</h3>
+    {% for e in non_empty_experience %}
+      <div class="summary-block">
+        <p>
+          <strong>{{ e.title or "(no title)" }}</strong>
+          {% if e.company %} &mdash; {{ e.company }}{% endif %}
+          {% if e.start_date or e.end_date %}
+            <br /><span class="muted">{{ e.start_date }} – {{ e.end_date or "Present" }}</span>
+          {% endif %}
+        </p>
+        {% if e.description %}
+          <p class="muted">{{ e.description }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% set non_empty_education = [] %}
+{% for e in state.education %}
+  {% if not e.is_empty() %}
+    {% set _ = non_empty_education.append(e) %}
+  {% endif %}
+{% endfor %}
+{% if non_empty_education %}
+  <section class="card">
+    <h3>Education</h3>
+    {% for e in non_empty_education %}
+      <div class="summary-block">
+        <p>
+          <strong>{{ e.degree or "(no degree)" }}</strong>
+          {% if e.field %} in {{ e.field }}{% endif %}
+          {% if e.institution %} &mdash; {{ e.institution }}{% endif %}
+          {% if e.graduation_year %}
+            <br /><span class="muted">Graduated {{ e.graduation_year }}</span>
+          {% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% if not has_personal and not skills_list and not non_empty_experience and not non_empty_education %}
+  <div class="warning">
+    <strong>This profile is empty.</strong> Go back and fill in at least one field before confirming.
+  </div>
+{% endif %}
+
+<hr />
+
+<div class="action-row">
+  <button type="button"
+          class="secondary"
+          hx-post="/api/back-to-edit"
+          hx-target="#main"
+          hx-swap="innerHTML">
+    ← Back to Edit
+  </button>
+  <button type="button"
+          class="primary"
+          hx-post="/api/start-over"
+          hx-target="#main"
+          hx-swap="innerHTML"
+          hx-confirm="Start a brand-new profile?">
+    🔄 Start a new profile
+  </button>
+</div>
+{% endblock %}

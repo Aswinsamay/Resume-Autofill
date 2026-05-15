@@ -1,0 +1,18 @@
+<section class="card" id="personal-section">
+  <div class="card-header">
+    <div>
+      <h3>Personal Information</h3>
+      {% set personal_keys = [
+        "field_full_name", "field_email", "field_phone",
+        "field_location", "field_current_title", "field_summary"
+      ] %}
+      {% with caption = state.section_caption(personal_keys) %}
+        {% include "partials/ai_caption.html" %}
+      {% endwith %}
+    </div>
+  </div>
+
+  {% for field_key, label, widget in scalar_fields %}
+    {% include "partials/scalar_row.html" %}
+  {% endfor %}
+</section>

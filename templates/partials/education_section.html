@@ -1,0 +1,42 @@
+<section class="card" id="education-section">
+  <div class="card-header">
+    <div>
+      <h3>Education</h3>
+      {% with caption = state.section_caption(["field_education_ids"]) %}
+        {% include "partials/ai_caption.html" %}
+      {% endwith %}
+    </div>
+    <div class="card-actions">
+      <button type="button"
+              class="secondary small"
+              hx-post="/api/education/add"
+              hx-target="#education-list"
+              hx-swap="beforeend"
+              hx-include="#profile-form">
+        ＋ Add
+      </button>
+      {% if state.education %}
+        <button type="button"
+                class="link small"
+                hx-post="/api/education/clear-all"
+                hx-target="#education-section"
+                hx-swap="outerHTML"
+                hx-include="#profile-form"
+                hx-confirm="Clear all education entries?">
+          Clear all
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="education-list">
+    {% for entry in state.education %}
+      {% set index = loop.index %}
+      {% include "partials/education_entry.html" %}
+    {% endfor %}
+  </div>
+
+  {% if not state.education %}
+    <p class="empty">No education entries yet. Click <strong>＋ Add</strong> to add one.</p>
+  {% endif %}
+</section>
